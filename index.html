@@ -28,13 +28,22 @@
   #current-projects { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: 2.5rem; }
   [hidden] { display: none !important; }
   @media (max-width: 760px) { .home-grid { grid-template-columns: 1fr; } .portrait { max-width: 25rem; } }
+  #contact h1 { font-size: clamp(3rem, 7vw, 5.75rem); }
+  #contact h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 5rem); margin-top: 2.5rem; }
+  .contact-grid address { font-style: normal; margin-top: 1rem; }
+  .contact-list { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+  .contact-list li { border-top: 1px solid var(--line); padding: .65rem 0; }
+  .contact-list span { display: block; color: var(--muted); font-size: .875rem; }
+  .contact-list a { font-weight: 650; overflow-wrap: anywhere; }
+  @media (max-width: 760px) { .contact-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand" href="#home"><span aria-hidden="true"></span>Amit Talukder</a>
-<nav class="portfolio-tabs" aria-label="Main"><a id="home-link" href="#home">Home</a><a id="research-link" href="#research">Research</a></nav>
+<nav class="portfolio-tabs" aria-label="Main"><a id="home-link" href="#home">Home</a><a id="research-link" href="#research">Research</a><a id="contact-link" href="#contact">Contact</a></nav>
 </div></header>
 <main id="main">
 <section class="wrap block home-grid" id="home" aria-labelledby="home-title">
@@ -83,24 +92,61 @@
 </div>
 </section>
 </section>
+<section class="wrap block" id="contact" aria-labelledby="contact-title">
+<h1 id="contact-title">Contact</h1>
+<div class="contact-grid">
+<section aria-labelledby="contact-information">
+<h2 id="contact-information">Contact Information</h2>
+<address>
+360 Dawson Hall<br>
+Department of Textiles, Merchandising and Interiors<br>
+University of Georgia<br>
+305 Sanford Dr.<br>
+Athens, GA 30602
+</address>
+<ul class="contact-list">
+<li><span>UGA email</span><a href="mailto:amit.talukder75@uga.edu">amit.talukder75@uga.edu</a></li>
+<li><span>Personal email</span><a href="mailto:talukderamit75@gmail.com">talukderamit75@gmail.com</a></li>
+</ul>
+</section>
+<section aria-labelledby="professional-profiles">
+<h2 id="professional-profiles">Professional Profiles</h2>
+<ul class="contact-list">
+<li><a href="https://www.linkedin.com/in/amit-talukder-04710a131/">LinkedIn</a></li>
+<li><a href="https://scholar.google.com/citations?user=JVuPt8QAAAAJ&amp;hl=en">Google Scholar</a></li>
+<li><a href="https://www.researchgate.net/profile/Amit-Talukder">ResearchGate</a></li>
+<li><a href="https://orcid.org/0000-0001-8339-0419">ORCID</a></li>
+<li><a href="https://www.webofscience.com/wos/author/record/JAX-4215-2023">Web of Science</a></li>
+<li><a href="https://www.fcs.uga.edu/people/bio/amit-talukder">UGA Departmental Profile</a></li>
+</ul>
+</section>
+</div>
+</section>
 </main>
 <footer><div class="wrap footer"><span>Amit Talukder · Research Portfolio</span><a href="#main">Back to top</a></div></footer>
 <script>
-  const home = document.getElementById("home");
-  const research = document.getElementById("research");
-  const homeLink = document.getElementById("home-link");
-  const researchLink = document.getElementById("research-link");
-  let showResearch = false;
+  const pages = ["home", "research", "contact"];
+  const researchSections = ["research", "publications", "current-projects"];
+  let activePage = "home";
 
   function updatePage() {
     const section = location.hash.slice(1);
-    if (section !== "main") {
-      showResearch = ["research", "publications", "current-projects"].includes(section);
+    if (researchSections.includes(section)) {
+      activePage = "research";
+    } else if (section !== "main") {
+      activePage = section === "contact" ? "contact" : "home";
     }
-    home.hidden = showResearch;
-    research.hidden = !showResearch;
-    (showResearch ? homeLink : researchLink).removeAttribute("aria-current");
-    (showResearch ? researchLink : homeLink).setAttribute("aria-current", "page");
+
+    for (const page of pages) {
+      const isActive = page === activePage;
+      document.getElementById(page).hidden = !isActive;
+      const link = document.getElementById(page + "-link");
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    }
     document.getElementById(section)?.scrollIntoView();
   }
 
